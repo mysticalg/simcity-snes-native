@@ -1,13 +1,14 @@
+import {WAREHOUSE} from './regional-storage.js?v=motorways-65';
 import {INDUSTRY_TOOLS} from './industry-tools.js?v=production-63';
 import {DEPOT_TOOLS} from './trade-tools.js?v=background-64';
 import {AMENITY_TOOLS} from './amenities.js?v=amenities-gifts-29';
-import {educationCoverage} from './education.js?v=background-64';
+import {educationCoverage} from './education.js?v=motorways-65';
 import {allocateWater,updateWaterStorage} from './water-allocation.js?v=production-63';
 import {landfillSites,garbageFacilities,collectGarbage,monthlyGarbageDemand} from './landfill.js?v=health-care-34';
-import {buildingOff} from './building-operations.js?v=background-64';
+import {buildingOff} from './building-operations.js?v=motorways-65';
 // Custom civic systems requested by the player. Values are game balance, not ROM-derived.
 export const CIVIC_TOOLS=[
- ...AMENITY_TOOLS, ...DEPOT_TOOLS, ...INDUSTRY_TOOLS,
+ ...AMENITY_TOOLS, ...DEPOT_TOOLS, ...INDUSTRY_TOOLS, WAREHOUSE,
  {tool:8,id:977,name:"Police",icon:"🛡",cost:500,annual:0,kind:"police",size:2,nativeTool:8},
  {tool:9,id:978,name:"Fire station",icon:"🚒",sprite:60,cost:500,annual:0,kind:"fire",size:2,nativeTool:9},
  {tool:30,id:960,name:'Hospital',icon:'🏥',cost:1000,annual:250,kind:'health',capacity:20000,healthStrength:4,healthRadius:72,ambulances:3},
@@ -45,8 +46,8 @@ export const CIVIC_TOOLS=[
  {tool:53,id:981,name:'Medical centre',icon:'🏥',cost:900,annual:200,kind:'health',capacity:14000,healthStrength:4,width:2,height:3,sprite:19,healthRadius:22,ambulances:2},
  {tool:54,id:982,name:'Clinic',icon:'⚕',cost:400,annual:100,kind:'health',capacity:6000,healthStrength:4,width:1,height:2,sprite:20,healthRadius:16,ambulances:1},
  {tool:40,id:970,name:'Water pipe',icon:'🔵',cost:2,annual:0,kind:'pipe',size:1}
-];
-export function installCivicTools(build,flags){build.nativeEmergencyBuildings??=Object.fromEntries([8,9].map(tool=>[tool,structuredClone(build.buildings[tool])]));for(const b of CIVIC_TOOLS){if(b.kind==='pipe')continue;const width=b.width||b.size||3,height=b.height||b.size||3,center=Math.floor(height/2)*width+Math.floor(width/2);build.buildings[b.tool]={id:b.tool,tiles:Array.from({length:width*height},(_,i)=>i===center?b.id:971),x:Array.from({length:width*height},(_,i)=>i%width),y:Array.from({length:width*height},(_,i)=>Math.floor(i/width))};flags[b.id]=b.nativeTool?0x85:0x81;build.costs[b.tool]=b.cost;}flags[971]=0x80;build.buildings[40]={id:40,tiles:[0],x:[0],y:[0]};build.costs[40]=2;}
+].map(b=>({...b,cost:b.cost*(b.kind==='park'||b.kind==='health'?3:b.nativeTool?4:2),annual:b.annual*({park:12,health:12,education:6,water:3,waterStorage:3,sewage:3,treatment:3,garbage:3,collection:3,power:3,bus:3,airport:3,military:3}[b.kind]||1)}));
+export function installCivicTools(build,flags){build.costs[4]=30;build.nativeEmergencyBuildings??=Object.fromEntries([8,9].map(tool=>[tool,structuredClone(build.buildings[tool])]));for(const b of CIVIC_TOOLS){if(b.kind==='pipe')continue;const width=b.width||b.size||3,height=b.height||b.size||3,center=Math.floor(height/2)*width+Math.floor(width/2);build.buildings[b.tool]={id:b.tool,tiles:Array.from({length:width*height},(_,i)=>i===center?b.id:971),x:Array.from({length:width*height},(_,i)=>i%width),y:Array.from({length:width*height},(_,i)=>Math.floor(i/width))};flags[b.id]=b.nativeTool?0x85:0x81;build.costs[b.tool]=b.cost;}flags[971]=0x80;build.buildings[40]={id:40,tiles:[0],x:[0],y:[0]};build.costs[40]=2;}
 const CIVIC_BY_ID=new Map(CIVIC_TOOLS.map(b=>[b.id,b]));
 export const civicForId=id=>CIVIC_BY_ID.get(id);
 // Budget/HUD callers need only upkeep, not water-network allocation, bus BFS

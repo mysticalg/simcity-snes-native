@@ -3,7 +3,7 @@ const hash=n=>{n=Math.imul(n^(n>>>16),0x45d9f3b);n=Math.imul(n^(n>>>16),0x45d9f3
 export function updateRoadCars(state,city,enabled=true,quality='high'){
  const frame=Math.floor(city.civic.busFrame||0),width=city.width||120;
  if(!enabled){state.cars=[];state.trafficFrame=frame;return;}
- const roads=state.roads,load=roads.reduce((s,i)=>s+(city.traffic?.[i]||0)/240,0),count=roads.length&&(city.population||load)?Math.min(quality==='low'?48:128,Math.max(1,Math.round(load*.6+city.population/250))):0;
+ const roads=state.roads,load=roads.reduce((s,i)=>s+(city.traffic?.[i]||0)/240,0),count=roads.length&&(city.population||load)?Math.min(quality==='low'?64:160,Math.max(1,Math.round(load*.75+city.population/220+(city.civic.tourism?.visitors||0)/120))):0;
  state.cars=state.cars.filter(c=>city.flags[city.map[c.i]&1023]&64).slice(0,count);
  const busy=roads.filter(i=>(city.traffic?.[i]||0)>=100);
  while(state.cars.length<count){const n=state.cars.length,pool=busy.length&&n%3?busy:roads,i=pool[Math.floor(hash(n+77)*pool.length)];state.cars.push({i,x:i%width*8+4,y:Math.floor(i/width)*8+4,previous:-1,target:null,angle:0,heading:0,color:Math.floor(hash(n+791)*6),seed:n+1});}

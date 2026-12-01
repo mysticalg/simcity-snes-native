@@ -407,3 +407,9 @@ v63 local verified:626 Nodechecks pass. Browseractualmouse wrongresource rejecti
 
 
 v64 local verified:632 Node checks. Actual worker/browser mine->inactivefactory->activeimports0/40/80/120; saved nativecalendars/baseStepfrozen, percity/globaloff,pause, interruptedjournalreplayonce, threequeuedmonths/depletion1920 allpass. RealIDBv1->v2upgrade/overlays/compaction/otherregionisolationpass. Finalsame647plot154560popx4fixturemonthends28.4-35.4msvs63.2-79baseline (median32.9vs69.85ms). Priorpause/advisordrag/speed/sharing/trade/health/utilityregressionspass/errorsnone; requiredclient+featureimagesinspected. Needcommit/Pages/liveverification. Fullport/faxstillpaused.
+
+
+2026-12-01 scoped65: user requests two-tile motorways (4x high-density traffic), modest traffic/tourist growth, regional resource/storage sharing and increased monthly civic upkeep. Implemented candidate road tier2 with atomic 2x2 brush/turns/partial upgrade/save; visitors use real edge-road paths; warehouse1022/tool115 finite25k capacity and quota-conserving free shared inputs/reserves/surplus through existing depots; monthly operating income/upkeep (annual review excludes already-booked operating cash). Existing cost expectations updated and source budget checks explicitly native. Prior632checks pass;9newchecks under development; actual UI and publication pending. Broad fullport/fax remains paused.
+
+
+v65 local verified:644 Node checks. Actual horizontal/vertical atomicmotorwaymouse62tiles/save, sourcewarehouse1000oil->600, active200oil+160plastics; optout/reloadstopsfurtherinput, visitors317/realtraffic, monthly999expensefixture, budget+mobilefits, pause verified/errorsnone. Annual12monthcost/income+loan/carryandmassconservationtests pass. Backgroundsupply/journalburst and advisordrag/pause regressions pass. Monthfixture31.9-45.1ms/tradeprovider4.3msover4calls; screenshots+requiredclient inspected. Needcommit/Pages/publicverification. Fullport/faxstillpaused.

@@ -29,5 +29,5 @@ test('new services require road/power/enabled state and blocked landfill is not 
 test('new facilities retain square footprints, budget expense and real road-bound depot trucks',()=>{
  const c=fresh([[32,20,10],[49,32,10],[50,36,10],[5,60,10]]),depot=c.zones.find(z=>z.id===976);for(const tool of [49,50]){assert.equal(c.build.buildings[tool].tiles.length,4);assert.equal(c.build.buildings[tool].x.at(-1),1);assert.equal(c.build.buildings[tool].y.at(-1),1);}assert.ok(c.budget(false).civicExpense>=800);
  c.civic.garbage=50000;c.civic.generatedGarbage=1000;const visuals=new GarbageVisuals(),state=visuals.update(c);assert.equal(state.trucks.filter(t=>t.root===depot.i).length,4);for(const truck of state.trucks)for(const i of truck.path)assert.ok(c.flags[c.map[i]&1023]&64);
- const r=City.restore(c.serialize(),c.build,c.flags);assert.ok(r.zones.some(z=>z.id===975));assert.ok(r.zones.some(z=>z.id===976));assert.equal(c.build.costs[49],2000);assert.equal(c.build.costs[50],1000);
+ const r=City.restore(c.serialize(),c.build,c.flags);assert.ok(r.zones.some(z=>z.id===975));assert.ok(r.zones.some(z=>z.id===976));assert.equal(c.build.costs[49],4000);assert.equal(c.build.costs[50],2000);
 });

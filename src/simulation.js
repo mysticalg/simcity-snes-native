@@ -1,36 +1,38 @@
+import {applyOperatingMonth,nativeAnnualUpkeep,emergencyAnnualRequests} from './operating-costs.js?v=motorways-65';
+import {updateVisitorTraffic} from './tourism.js?v=motorways-65';
 import {hashEconomySeed} from './commodities.js';
-import {industryPlacement} from './industry.js?v=background-64';
-import {advanceTradeMonth} from './trade.js?v=background-64';
-import {normalizeSharing} from './regional-policy.js?v=background-64';
+import {industryPlacement} from './industry.js?v=motorways-65';
+import {advanceTradeMonth} from './trade.js?v=motorways-65';
+import {normalizeSharing} from './regional-policy.js?v=motorways-65';
 import {upgradeFullZoneFamily} from './zone-progression.js?v=growth-60';
-import {TRANSIT_TOOLS,TRANSIT_ARRAYS,transitTool,installTransitTools,initTransit,transitCanBuild,placeTransit,clearTransit,transitPresent,transitDuplicate,serializeTransit,restoreTransit,transitAnnualCost} from './transit-tools.js?v=transit-59';
-import {transitZoneAccess,traceCityTransport,addCityRouteTraffic,updateTransitFleet,advanceTransitFleet} from './transit-network.js?v=growth-60';
+import {TRANSIT_TOOLS,TRANSIT_ARRAYS,transitTool,installTransitTools,initTransit,transitCanBuild,placeTransit,clearTransit,transitPresent,transitDuplicate,serializeTransit,restoreTransit,transitAnnualCost} from './transit-tools.js?v=motorways-65';
+import {transitZoneAccess,traceCityTransport,addCityRouteTraffic,updateTransitFleet,advanceTransitFleet} from './transit-network.js?v=motorways-65';
 import {scenarioEnding,validCareerFlags} from './rom-scenario-ending.js?v=endings-48';
 import {stepPracticeLesson,restorePracticeTutorial} from './rom-practice.js?v=practice-46';
 import {practiceNotice} from './practice-lessons.js?v=practice-46';
 import {isRomUtilityCenter,updateRomUtilityCenter} from './rom-utility-worker.js?v=utility-workers-32';
 import {isRomGiftCenter,updateRomGiftCenter} from './rom-gift-worker.js?v=gift-workers-31';
 import {expandServiceCoverage} from './police-range.js?v=services-57';
-import {reconcileAviation,advanceAviation,aviationBenefits} from './aviation.js?v=background-64';
+import {reconcileAviation,advanceAviation,aviationBenefits} from './aviation.js?v=motorways-65';
 import {TREASURY_CAP,treasuryAmount} from './treasury.js?v=parks-23';
-import {applyParkBenefits,plazaGrowthBonus} from './parks.js?v=background-64';
+import {applyParkBenefits,plazaGrowthBonus} from './parks.js?v=motorways-65';
 import {boostFireCoverage} from './fire-effectiveness.js?v=services-57';
 import {compactEmergencyId,emergencyBounds,emergencyTransport} from './emergency.js?v=emergency-1';
 import {addRomGrowthRate,decayRomGrowthRate} from './rom-growth-rate.js?v=job-growth-1';
 import {createRomUfo,stepRomUfo,startRomUfoVisit} from './rom-ufo.js?v=emergency-1';
-import {updateLocalHealth} from './social-fields.js?v=background-64';
+import {updateLocalHealth} from './social-fields.js?v=motorways-65';
 import {createClimate,advanceClimate,combineAirPollution,windPower} from './climate.js?v=weather-1';
 import {conductivePowerFlags,turboPowerBranchLimit} from './power-conductors.js?v=power-work-38';
 import {createElevation,terrainCheck,plantForest} from './elevation.js?v=approaches-56';
-import {employmentIncome} from './employment.js?v=growth-60';
-import {buildingOff} from './building-operations.js?v=background-64';
+import {employmentIncome} from './employment.js?v=motorways-65';
+import {buildingOff} from './building-operations.js?v=motorways-65';
 import {updateRailFleet,advanceRailFleet,trainVehicles} from './rail-fleet.js?v=education-traffic-27';
-import {updateSewageMonth,sewageServices} from './sewage.js?v=background-64';
+import {updateSewageMonth,sewageServices} from './sewage.js?v=motorways-65';
 import {createRomPlane,spawnRomPlane,stepRomPlane} from './rom-plane.js?v=emergency-1';
 import {createRomHelicopter,spawnRomHelicopter,stepRomHelicopter} from './rom-helicopter.js?v=emergency-1';
 import {installTerrainTools,reshapeTerrain} from './terrain-tools.js?v=approaches-56';
 import {createRomMonster,startRomMonster,stepRomMonster,monsterPollutionTarget} from './rom-monster.js?v=emergency-1';
-import {CIVIC_TOOLS,installCivicTools,civicForId,civicBounds,civicServices,civicAnnualCost,updateCivicMonth,educationEffects} from './civic.js?v=background-64';
+import {CIVIC_TOOLS,installCivicTools,civicForId,civicBounds,civicServices,civicAnnualCost,updateCivicMonth,educationEffects} from './civic.js?v=motorways-65';
 import {createRomTornado,startRomTornado,stepRomTornado} from './rom-tornado.js?v=emergency-1';
 import {createRomSeason,changeRomSeason,advanceRomSeason} from './rom-render.js?v=season-1';
 import {generateCityDemand,cityFacilityDemand,cityProblems} from './turbo-demand.js?v=wide-demand-40';
@@ -130,7 +132,7 @@ export class City {
   this.revision=(this.revision||0)+1;if(this.transitEnabled)this.transitEnabled=this.transitTracks.some(Boolean);this.zones=[];this.roadCount=0;this.railCount=0;
   for(let i=0;i<this.map.length;i++){
    const id=this.map[i]&1023,f=this.flags[id]||0;
-   if(this.heavyRoads[i]&&!(f&64)&&id!==0x7d&&id!==0x7e)this.heavyRoads[i]=0;if(this.transitRamps[i]&&!(f&32)){this.transitRamps[i]=0;this.transitRevision++;}
+   if(this.heavyRoads[i]&&!(f&64)&&id!==0x7d&&id!==0x7e)this.heavyRoads[i]=0;if(this.heavyRoads[i]!==2)this.motorwayDirections[i]=0;if(this.transitRamps[i]&&!(f&32)){this.transitRamps[i]=0;this.transitRevision++;}
    if(f&1)this.zones.push({i,x:i%this.width,y:Math.floor(i/this.width),id,type:this.classify(id),layout:this.civicLegacyLayouts[i]});
    if(f&0x20)this.railCount++;else if(f&0x40)this.roadCount+=id>=0x80||(id&15)<2?5:1;
   }
@@ -234,12 +236,12 @@ export class City {
   const shadow=Object.assign(Object.create(Object.getPrototypeOf(this)),this,{map:Uint16Array.from(this.map),...Object.fromEntries(TRANSIT_ARRAYS.map(k=>[k,Uint8Array.from(this[k])])),gifts:[...this.gifts],pipes:Uint8Array.from(this.pipes),busStops:Uint8Array.from(this.busStops),terraform:Uint8Array.from(this.terraform),elevation:Int8Array.from(this.elevation),civic:{...this.civic,waterStored:{...this.civic.waterStored},landfillUsed:this.civic.landfillUsed?{...this.civic.landfillUsed}:undefined},civicLegacyLayouts:{...this.civicLegacyLayouts},zones:[...this.zones],notices:[]});
   shadow._placementShadow=true;if(this.infiniteMoney)shadow.funds=Number.MAX_SAFE_INTEGER;else if(options.ignoreFunds)shadow.funds=1000000000;const startingFunds=shadow.funds;let target=null,activeTool=tool,skipped=0;const occupied=new Set(),anchors=[];
   shadow.refresh=()=>{if(activeTool===40)return;shadow.zones=shadow.zones.filter(z=>(shadow.map[z.i]&1023)===z.id);if(activeTool>0)for(const c of shadow.footprint(activeTool,target.x,target.y)){const i=c.y*this.width+c.x,id=shadow.map[i]&1023;if((shadow.flags[id]&1)&&!shadow.zones.some(z=>z.i===i))shadow.zones.push({i,x:c.x,y:c.y,id,type:shadow.classify(id)});}};
-  for(const c of cells){
-   activeTool=c.tool??tool;const footprint=activeTool>4?shadow.footprint(activeTool,c.x,c.y):[c];if(footprint.some(p=>occupied.has(p.y*this.width+p.x)))continue;
+  for(const [cellIndex,c] of cells.entries()){
+   activeTool=c.tool??tool;const footprint=activeTool>4?shadow.footprint(activeTool,c.x,c.y):[c];if(activeTool!==114&&footprint.some(p=>occupied.has(p.y*this.width+p.x)))continue;
    if(activeTool===0&&!shadow.canBuild(0,c.x,c.y).ok){skipped++;continue;}
-   const id=shadow.id(c.x,c.y);if(activeTool===103&&!(shadow.transitTracks[c.y*this.width+c.x]&1)){skipped++;continue;}if(transitTool(activeTool)&&transitDuplicate(shadow,activeTool,c.y*this.width+c.x)){skipped++;continue;}if((activeTool===2||activeTool===94)&&options.replaceRoadOnly&&!hasRoadLayer(id,shadow.flags)){skipped++;continue;}const bit=[0,0x40,0x20,0x10][activeTool];
+   const id=shadow.id(c.x,c.y);if(activeTool===103&&!(shadow.transitTracks[c.y*this.width+c.x]&1)){skipped++;continue;}if(transitTool(activeTool)&&transitDuplicate(shadow,activeTool,c.y*this.width+c.x)){skipped++;continue;}if((activeTool===2||activeTool===94||activeTool===114)&&options.replaceRoadOnly&&!hasRoadLayer(id,shadow.flags)){skipped++;continue;}const bit=[0,0x40,0x20,0x10][activeTool];
    if(activeTool>=1&&activeTool<=3&&id>=0x30&&id<0x80&&(shadow.flags[id]&bit)&&!(activeTool===2&&(options.autoDemolish||options.replaceRoadOnly)&&hasRoadLayer(id,shadow.flags))){skipped++;continue;}
-   target=c;if(!shadow.place(activeTool,c.x,c.y,{...options,clearAllLayers:activeTool===0&&cells.length>1,autoDemolish:activeTool===0?false:activeTool===2&&options.replaceRoadOnly?true:options.skipBlocked?false:options.autoDemolish})){
+   target=c;const motorwayAxis=activeTool===114?[cells[cellIndex-1],cells[cellIndex+1]].filter(Boolean).reduce((bits,p)=>bits|(p.x!==c.x?1:0)|(p.y!==c.y?2:0),0)||1:0;if(!shadow.place(activeTool,c.x,c.y,{...options,motorwayAxis,clearAllLayers:activeTool===0&&cells.length>1,autoDemolish:activeTool===0?false:activeTool===2&&options.replaceRoadOnly?true:options.skipBlocked?false:options.autoDemolish})){
     if(options.skipBlocked){skipped++;continue;}
     if(shadow.notices[0]==='Insufficient funds.'&&!options.ignoreFunds){const required=this.planPlacements(tool,cells,{...options,ignoreFunds:true});return {...required,ok:false,reason:'Insufficient funds.'};}
     return {ok:false,reason:shadow.notices[0]||'This blueprint cannot be placed.',anchors,cost:startingFunds-shadow.funds};
@@ -378,11 +380,12 @@ export class City {
   const transportFactor=[0x00b3,0x00e6,0x0133][this.difficulty];
   let requests=[Math.min(9999,Math.floor((this.roadCount+2*this.railCount)*transportFactor/256)),Math.min(9999,Math.max(0,this.counts[8]-this.zones.filter(z=>[0x249,0x307].includes(compactEmergencyId(z.id))&&buildingOff(this,z)).length)*100),Math.min(9999,Math.max(0,this.counts[9]-this.zones.filter(z=>[0x252,0x310].includes(compactEmergencyId(z.id))&&buildingOff(this,z)).length)*100)];
   if(this.pendingBudget?.assessment){({income,giftIncome}=this.pendingBudget.assessment);employmentTax=this.pendingBudget.assessment.employmentTax||0;militaryIndustryIncome=this.pendingBudget.assessment.militaryIndustryIncome||0;propertyIncome=income-giftIncome-employmentTax-militaryIndustryIncome;requests=[...this.pendingBudget.assessment.requests];}
+  if(!this.nativeGrowthRules){const emergency=emergencyAnnualRequests(this);requests[1]=emergency[0];requests[2]=emergency[1];}
   const payment=this.loans.reduce((sum,loan)=>sum+loan.payment,0);
   const allocation=allocateRomBudget(requests,this.funding,this.spendingFunds+income,payment),expenses=allocation.expenses;
-  const civicExpense=(this.civicEnabled?civicAnnualCost(this):0)+transitAnnualCost(this);const net=income-expenses.reduce((a,b)=>a+b,0)-payment-civicExpense;
+  const civicExpense=(this.civicEnabled?civicAnnualCost(this):0)+transitAnnualCost(this)+(this.nativeGrowthRules?0:nativeAnnualUpkeep(this));const net=income-expenses.reduce((a,b)=>a+b,0)-payment-civicExpense;
   const result={income,propertyIncome,employmentTax,militaryIndustryIncome,productivity,civicExpense,requests,expenses,desired:allocation.desired,shortfall:allocation.shortfall,payment,net,taxRate,giftIncome};
-  if(apply){this.transportStrength=romTransportFunding(expenses[0],requests[0]);this.allocatedFunding=[...expenses];this.serviceStrengths=[1,2].map(i=>romServiceFunding(expenses[i],requests[i]));if(!this.infiniteMoney)this.funds=clamp(this.funds+net,0,TREASURY_CAP);this.loans=this.loans.filter(loan=>--loan.years>0);this.lastBudget=result;}
+  if(apply){this.transportStrength=romTransportFunding(expenses[0],requests[0]);this.allocatedFunding=[...expenses];this.serviceStrengths=[1,2].map(i=>romServiceFunding(expenses[i],requests[i]));if(!this.infiniteMoney)this.funds=clamp(this.funds+(this.civic.operations&&!this.nativeGrowthRules?-payment:net),0,TREASURY_CAP);this.loans=this.loans.filter(loan=>--loan.years>0);this.lastBudget=result;}
   return result;
  }
  get loan(){return this.loans[0]??null;}
@@ -432,7 +435,7 @@ export class City {
   this.baseStep=(this.baseStep+1)&65535;
   if((this.baseStep&3)===0){
    const graphInput={rci:[...this.rci],crime:this.meanCrime||0,pollution:this.meanPollution,net:this.lastBudget?.net||0,facilityCounts:[...this.facilityCounts]};
-   if(this.tradeProvider)this.tradeProvider(this);else advanceTradeMonth(this);advanceClimate(this);if(this.regionalProvider)this.regionalState=this.regionalProvider(this);this.updatePower();this.pollution=combineAirPollution(romPollutionField(this.map,this.width,this.height),this.airPollution);updateCivicMonth(this);updateSewageMonth(this);updateLocalHealth(this);updateRailFleet(this,{spawn:true});if(++this.month>12){this.month=1;this.year++;}recordCityGraphMonth(this.graphs,graphInput,{year:this.year,month:this.month},this.map.length);if(this.month===1)recordCityGraphYear(this.graphs,graphInput,this.year,this.map.length);changeRomSeason(this.season,this.month);this.facilityDemand=cityFacilityDemand(this.rci[0],this.facilityCounts,this.map.length);if(this.month===1){this.populationBaseline=displayedPopulation>>>0;this.netMigration=this.populationStats().netMigration;this.pendingBudget={year:this.year,taxRate:Math.floor(this.taxAccumulator/48)};const assessment=this.budget(false,this.pendingBudget.taxRate);this.pendingBudget.assessment={income:assessment.income,giftIncome:assessment.giftIncome,employmentTax:assessment.employmentTax,militaryIndustryIncome:assessment.militaryIndustryIncome,requests:[...assessment.requests]};this.pendingBudget.evaluationInputs=this.cityEvaluationInputs();this.taxAccumulator=0;if(this.autoBudget)this.settleAnnualBudget();}
+   if(!this.nativeGrowthRules)updateVisitorTraffic(this);applyOperatingMonth(this);if(this.tradeProvider)this.tradeProvider(this);else advanceTradeMonth(this);advanceClimate(this);if(this.regionalProvider)this.regionalState=this.regionalProvider(this);this.updatePower();this.pollution=combineAirPollution(romPollutionField(this.map,this.width,this.height),this.airPollution);updateCivicMonth(this);updateSewageMonth(this);updateLocalHealth(this);updateRailFleet(this,{spawn:true});if(++this.month>12){this.month=1;this.year++;}recordCityGraphMonth(this.graphs,graphInput,{year:this.year,month:this.month},this.map.length);if(this.month===1)recordCityGraphYear(this.graphs,graphInput,this.year,this.map.length);changeRomSeason(this.season,this.month);this.facilityDemand=cityFacilityDemand(this.rci[0],this.facilityCounts,this.map.length);if(this.month===1){this.populationBaseline=displayedPopulation>>>0;this.netMigration=this.populationStats().netMigration;this.pendingBudget={year:this.year,taxRate:Math.floor(this.taxAccumulator/48)};const assessment=this.budget(false,this.pendingBudget.taxRate);this.pendingBudget.assessment={income:assessment.income,giftIncome:assessment.giftIncome,employmentTax:assessment.employmentTax,militaryIndustryIncome:assessment.militaryIndustryIncome,requests:[...assessment.requests]};this.pendingBudget.evaluationInputs=this.cityEvaluationInputs();this.taxAccumulator=0;if(this.autoBudget)this.settleAnnualBudget();}
    this.history.push({year:this.year,month:this.month,population:this.population,rci:[...this.rci],funds:this.funds,crime:this.meanCrime||0});if(this.history.length>240)this.history.shift();
   }
   this.scanGrowthCaps();

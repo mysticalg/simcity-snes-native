@@ -1,18 +1,21 @@
-import {healthFleetStatus} from './health-care.js?v=background-64';
-import {educationCoverage} from './education.js?v=background-64';
-import {aviationTraffic} from './aviation.js?v=background-64';
-import {parkServices} from './parks.js?v=background-64';
-import {civicServices,civicForId,civicRoadEntry,pumpStatus,educationEffects} from './civic.js?v=background-64';
+import {storageCapacity} from './regional-storage.js?v=motorways-65';
+import {inventoryTotal} from './commodities.js';
+import {healthFleetStatus} from './health-care.js?v=motorways-65';
+import {educationCoverage} from './education.js?v=motorways-65';
+import {aviationTraffic} from './aviation.js?v=motorways-65';
+import {parkServices} from './parks.js?v=motorways-65';
+import {civicServices,civicForId,civicRoadEntry,pumpStatus,educationEffects} from './civic.js?v=motorways-65';
 import {windPower} from './climate.js?v=weather-1';
-import {sewageServices} from './sewage.js?v=background-64';
+import {sewageServices} from './sewage.js?v=motorways-65';
 import {collectGarbage,monthlyGarbageDemand} from './landfill.js?v=health-care-34';
-import {employmentIncome} from './employment.js?v=growth-60';
+import {employmentIncome} from './employment.js?v=motorways-65';
 import {emergencyKind} from './emergency.js';
 const fmt=n=>Math.round(Number(n)||0).toLocaleString();
 export function processingMeters(city,z){
  const meters=[],notes=[],custom=civicForId(z.id),off=city.disabledBuildings?.[z.i]===z.id;
  const add=(label,value,capacity,unit='',options={})=>meters.push({label,value,capacity,unit,...options});let status=off?'Switched off':'Enabled';
- if([973,974].includes(z.id)){
+ if(z.id===1022){status=off?'Switched off':!city.power[z.i]?'Needs electricity':'Regional storage available';add('City goods storage',inventoryTotal(city.civic.economy?.inventory),storageCapacity(city),'units');notes.push('Adds 25,000 units while powered. Connect a depot and enable regional storage sharing to supply factories and accept surplus.');}
+ else if([973,974].includes(z.id)){
   const s=sewageServices(city).statuses.find(p=>p.i===z.i);status=s.reason;
   add(z.id===974?'Sewage treated':'Sewage collected',z.id===974?s.treated:s.collected,s.capacity,'/month');notes.push('Current monthly allocation · shared pipe network','Pipe '+(s.connected?'connected':'not connected')+' · drinking water not required');
  }else if([961,962,975,976].includes(z.id)){

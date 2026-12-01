@@ -1,6 +1,6 @@
-import {RegionalEconomy} from './regional-economy.js?v=background-64';
-import {economicPatch,patchCitySave} from './economy-view.js?v=background-64';
-import {regionStore,writeEconomicRound} from './regions.js?v=background-64';
+import {RegionalEconomy} from './regional-economy.js?v=motorways-65';
+import {economicPatch,patchCitySave} from './economy-view.js?v=motorways-65';
+import {regionStore,writeEconomicRound} from './regions.js?v=motorways-65';
 let engine=null,queue=Promise.resolve();
 const clockState=()=>({economyTick:engine.region.economyTick||0,completedEconomyTick:engine.completedTick,lastEconomyYear:engine.region.lastEconomyYear,lastEconomyMonth:engine.region.lastEconomyMonth,lastEconomyMonths:engine.region.lastEconomyMonths||{},backgroundIndustry:engine.region.backgroundIndustry!==false});
 function record(slot){const base=engine.region.cities[slot],c=engine.views.get(String(slot));return base&&c?{...base,save:patchCitySave(base.save,economicPatch(c))}:base;}

@@ -1,9 +1,9 @@
-import {sharingEnabled} from './regional-policy.js?v=background-64';
+import {sharingEnabled} from './regional-policy.js?v=motorways-65';
 import {groupDepots} from './trade-tools.js?v=background-64';
 import {windPower} from './climate.js?v=weather-1';
 import {conductivePowerFlags} from './power-conductors.js?v=power-work-38';
-import {buildingOff} from './building-operations.js?v=background-64';
-import {civicForId,pumpStatus,waterNetwork} from './civic.js?v=background-64';
+import {buildingOff} from './building-operations.js?v=motorways-65';
+import {civicForId,pumpStatus,waterNetwork} from './civic.js?v=motorways-65';
 const analysisCache=new WeakMap(),zoneIndexCache=new WeakMap();
 function zoneIndex(city){const old=zoneIndexCache.get(city);if(old?.zones===city.zones)return old.index;const index=new Map(city.zones.map(z=>[z.i,z]));zoneIndexCache.set(city,{zones:city.zones,index});return index;}
 // Player-requested regional extension; not a SNES simulation routine.

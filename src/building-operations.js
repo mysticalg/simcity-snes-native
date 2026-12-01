@@ -1,3 +1,4 @@
+import {NATIVE_MONTHLY} from './operating-costs.js?v=motorways-65';
 import {emergencyKind,emergencyBounds} from './emergency.js?v=emergency-1';
 export const buildingOff=(city,z)=>city.disabledBuildings?.[z.i]===z.id;
 export function operationalMap(city){
@@ -20,7 +21,7 @@ export function buildingAt(city,x,y){return city.zones.find(z=>{const emergency=
 export function buildingSummary(city,z,tools,civic){const custom=civic.find(b=>b.id===z.id),units=z.type>=5&&z.type<=7?(z.id===0x84?city.adjacentSmallHomeCount(z):city.zonePopulation(z)):0,people=z.type===5?units*20:units*160;
  const old=city.pendingBudget;let budget;try{city.pendingBudget=null;budget=city.budget(false);}finally{city.pendingBudget=old;}
  const total=Math.floor(city.rci[0]/8)+city.rci[1]+city.rci[2],share=z.type===5?units/8:units;
- const upkeep=buildingOff(city,z)?0:(emergencyKind(z.id)?(emergencyKind(z.id)==='police'?Math.round(city.funding[1]):Math.round(city.funding[2])):custom?.annual)??(z.type===8?Math.round(city.funding[1]):z.type===9?Math.round(city.funding[2]):0);
+ const upkeep=buildingOff(city,z)?0:(emergencyKind(z.id)?(emergencyKind(z.id)==='police'?Math.round(city.funding[1]*12*(z.id===0x307?3:1)):Math.round(city.funding[2]*12*(z.id===0x310?3:1))):custom?.annual??(NATIVE_MONTHLY[z.id]||0)*12)??(z.type===8?Math.round(city.funding[1]):z.type===9?Math.round(city.funding[2]):0);
  return {name:z.id===0x307?'Police headquarters':z.id===0x310?'Fire headquarters':custom?.name||tools[z.type]||'Building',residents:z.type===5?people:0,jobs:z.type===6||z.type===7?people:0,cost:city.build.costs[z.type]||0,annualUpkeep:upkeep,estimatedTax:total&&z.type>=5&&z.type<=7?Math.round(Math.max(0,budget.propertyIncome??(budget.income-budget.giftIncome-(budget.employmentTax||0)))*share/total):0,enabled:!buildingOff(city,z),toggleable:!!emergencyKind(z.id)||[8,9,12,13,14].includes(z.type)||(z.type>=30&&z.type!==40),powered:!!city.power[z.i],watered:!!city.civicWatered?.has(z.i)};}
 
 export function drawDisabledBuildings(ctx,city){for(const z of city.zones)if(buildingOff(city,z)){ctx.fillStyle='#231c16';ctx.fillRect(z.x*8-4,z.y*8-5,8,9);ctx.fillStyle='#ffc56e';ctx.fillRect(z.x*8-2,z.y*8-3,1,5);ctx.fillRect(z.x*8+1,z.y*8-3,1,5);}}

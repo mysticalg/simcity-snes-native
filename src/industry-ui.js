@@ -1,6 +1,6 @@
 import {COMMODITIES,GOODS,FACTORY_RECIPES} from './commodities.js';
 import {industrySpec} from './industry-tools.js?v=production-63';
-import {productionState,productionSummary} from './industry.js?v=background-64';
+import {productionState,productionSummary} from './industry.js?v=motorways-65';
 const fmt=n=>Math.round(Number(n)||0).toLocaleString();
 export function setupIndustryControls({getCity,modal,paint,saveRegion=()=>{},setOverlay}){
  const $=s=>document.querySelector(s);

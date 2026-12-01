@@ -1,14 +1,14 @@
-import {healthCoverage} from './health-coverage.js?v=background-64';
-import {transitOverlay} from './transit-render.js?v=growth-60';
+import {healthCoverage} from './health-coverage.js?v=motorways-65';
+import {transitOverlay} from './transit-render.js?v=motorways-65';
 import {expandServiceCoverage} from './police-range.js?v=services-57';
-import {educationCoverage} from './education.js?v=background-64';
-import {CIVIC_TOOLS,civicForId,civicRoadEntry,civicBounds} from './civic.js?v=background-64';
+import {educationCoverage} from './education.js?v=motorways-65';
+import {CIVIC_TOOLS,civicForId,civicRoadEntry,civicBounds} from './civic.js?v=motorways-65';
 import {seedRomServicePlane} from './rom-services.js';
-import {operationalMap,buildingOff} from './building-operations.js?v=background-64';
+import {operationalMap,buildingOff} from './building-operations.js?v=motorways-65';
 import {emergencyKind,emergencyBounds} from './emergency.js?v=emergency-1';
-import {transportOverlay} from './transport-overlays.js?v=background-64';
+import {transportOverlay} from './transport-overlays.js?v=motorways-65';
 const cache=new WeakMap();
-export function placementCoverageKind(tool){if(tool===8||tool===21)return 'police';if(tool===9||tool===22)return 'fire';if([1,37,38].includes(tool))return 'traffic';if(tool===2)return 'railTraffic';if(tool===94)return 'traffic';if(tool>=95&&tool<=103)return [97,98,101,103].includes(tool)?'subway':'raisedTransit';if([12,63,64,65].includes(tool))return 'airTraffic';const kind=CIVIC_TOOLS.find(b=>b.tool===tool)?.kind;if(tool===4||tool===10||(tool>=15&&tool<30)||kind==='park')return 'landValue';return ['health','education'].includes(kind)?kind:null;}
+export function placementCoverageKind(tool){if(tool===8||tool===21)return 'police';if(tool===9||tool===22)return 'fire';if([1,37,38].includes(tool))return 'traffic';if(tool===2)return 'railTraffic';if(tool===94||tool===114)return 'traffic';if(tool>=95&&tool<=103)return [97,98,101,103].includes(tool)?'subway':'raisedTransit';if([12,63,64,65].includes(tool))return 'airTraffic';const kind=CIVIC_TOOLS.find(b=>b.tool===tool)?.kind;if(tool===4||tool===10||(tool>=15&&tool<30)||kind==='park')return 'landValue';return ['health','education'].includes(kind)?kind:null;}
 const names={police:'Police coverage',fire:'Fire coverage',health:'Health / ambulance coverage',education:'Education coverage',landValue:'Land value'};
 export function placementServiceCoverage(city,tool){
  const kind=placementCoverageKind(tool);if(!kind)return null;if(kind==='subway'||kind==='raisedTransit')return transitOverlay(city,tool);

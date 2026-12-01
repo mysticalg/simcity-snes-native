@@ -1,0 +1,413 @@
+{
+  "version": "0.2.65",
+  "nodeChecks": 644,
+  "browser": {
+    "mobileBudgetFits": true,
+    "base": "http://127.0.0.1:55721",
+    "title": "Sim City Turbo \u00b7 v0.2.65",
+    "motorwayTiles": 62,
+    "horizontalAndVertical": true,
+    "blueprintCost": 2640,
+    "atomicMouseRelease": true,
+    "capacityDescription": true,
+    "stocks": {
+      "0": {
+        "oil": 200,
+        "drugs": 0,
+        "plastics": 160,
+        "metals": 0,
+        "fertilizers": 0,
+        "components": 0,
+        "gold": 0,
+        "diamonds": 0,
+        "uranium": 0,
+        "contraband": 0,
+        "weapons": 0
+      },
+      "1": {
+        "oil": 600,
+        "drugs": 0,
+        "plastics": 0,
+        "metals": 0,
+        "fertilizers": 0,
+        "components": 0,
+        "gold": 0,
+        "diamonds": 0,
+        "uranium": 0,
+        "contraband": 0,
+        "weapons": 0
+      }
+    },
+    "sharedInputWithoutOrders": true,
+    "storagePolicySurvivedReload": true,
+    "noSupplyAfterOptOut": true,
+    "tourism": {
+      "visitors": 317,
+      "business": 80,
+      "leisure": 208,
+      "regionalOrigins": 1,
+      "arrivals": 13,
+      "attractions": 3,
+      "routed": 317,
+      "year": 1900,
+      "month": 4
+    },
+    "operatingMonth": {
+      "year": 1900,
+      "month": 4,
+      "income": 0,
+      "expense": 999,
+      "net": -999
+    },
+    "pause": true,
+    "budgetMonthlyColumn": true,
+    "errors": []
+  },
+  "backgroundRegression": {
+    "base": "http://127.0.0.1:55721",
+    "title": "Sim City Turbo \u00b7 v0.2.65",
+    "sequence": [
+      {
+        "tick": 1,
+        "drugs": 0,
+        "pending": 0
+      },
+      {
+        "tick": 2,
+        "drugs": 40,
+        "pending": 0
+      },
+      {
+        "tick": 3,
+        "drugs": 80,
+        "pending": 0
+      },
+      {
+        "tick": 4,
+        "drugs": 120,
+        "pending": 0
+      }
+    ],
+    "savedInactiveCalendars": [
+      1,
+      1
+    ],
+    "depletionAfterFour": 960,
+    "cityOptOut": true,
+    "globalOptOut": true,
+    "pause": true,
+    "interruptedJournal": 1,
+    "replayedOnce": true,
+    "replayTick": 9,
+    "finalDepletion": 1920,
+    "burstRounds": 3,
+    "workerMs": 10.599999964237213,
+    "errors": []
+  },
+  "monthProfile": {
+    "fixture": {
+      "zones": 647,
+      "population": 154560,
+      "cities": 4
+    },
+    "ticks": [
+      {
+        "monthEnd": false,
+        "ms": 57.69999998807907,
+        "month": 1,
+        "baseStep": 1
+      },
+      {
+        "monthEnd": false,
+        "ms": 41.30000001192093,
+        "month": 1,
+        "baseStep": 2
+      },
+      {
+        "monthEnd": false,
+        "ms": 23,
+        "month": 1,
+        "baseStep": 3
+      },
+      {
+        "monthEnd": true,
+        "ms": 45.10000002384186,
+        "month": 2,
+        "baseStep": 4
+      },
+      {
+        "monthEnd": false,
+        "ms": 28.69999998807907,
+        "month": 2,
+        "baseStep": 5
+      },
+      {
+        "monthEnd": false,
+        "ms": 30.30000001192093,
+        "month": 2,
+        "baseStep": 6
+      },
+      {
+        "monthEnd": false,
+        "ms": 21.400000035762787,
+        "month": 2,
+        "baseStep": 7
+      },
+      {
+        "monthEnd": true,
+        "ms": 35.80000001192093,
+        "month": 3,
+        "baseStep": 8
+      },
+      {
+        "monthEnd": false,
+        "ms": 27.69999998807907,
+        "month": 3,
+        "baseStep": 9
+      },
+      {
+        "monthEnd": false,
+        "ms": 25,
+        "month": 3,
+        "baseStep": 10
+      },
+      {
+        "monthEnd": false,
+        "ms": 22.399999976158142,
+        "month": 3,
+        "baseStep": 11
+      },
+      {
+        "monthEnd": true,
+        "ms": 33.40000003576279,
+        "month": 4,
+        "baseStep": 12
+      },
+      {
+        "monthEnd": false,
+        "ms": 26.69999998807907,
+        "month": 4,
+        "baseStep": 13
+      },
+      {
+        "monthEnd": false,
+        "ms": 26.80000001192093,
+        "month": 4,
+        "baseStep": 14
+      },
+      {
+        "monthEnd": false,
+        "ms": 30.69999998807907,
+        "month": 4,
+        "baseStep": 15
+      },
+      {
+        "monthEnd": true,
+        "ms": 31.900000035762787,
+        "month": 5,
+        "baseStep": 16
+      }
+    ],
+    "timing": {
+      "regionalProvider": {
+        "ms": 104.69999992847443,
+        "calls": 36,
+        "max": 7.699999988079071
+      },
+      "updatePower": {
+        "ms": 16.09999990463257,
+        "calls": 52,
+        "max": 1.5
+      },
+      "scanCityTiles": {
+        "ms": 41.1000000834465,
+        "calls": 16,
+        "max": 12.400000035762787
+      },
+      "refresh": {
+        "ms": 74.59999990463257,
+        "calls": 16,
+        "max": 10.099999964237213
+      },
+      "updateScheduledFields": {
+        "ms": 7.900000035762787,
+        "calls": 16,
+        "max": 4.399999976158142
+      },
+      "updateLandPollutionField": {
+        "ms": 4.299999952316284,
+        "calls": 1,
+        "max": 4.299999952316284
+      },
+      "tradeProvider": {
+        "ms": 4.300000011920929,
+        "calls": 4,
+        "max": 2.900000035762787
+      },
+      "updateCrimeField": {
+        "ms": 1.4000000357627869,
+        "calls": 1,
+        "max": 1.4000000357627869
+      },
+      "updateDensityField": {
+        "ms": 0.9000000357627869,
+        "calls": 1,
+        "max": 0.9000000357627869
+      },
+      "serialize": {
+        "ms": 6.199999988079071,
+        "calls": 1,
+        "max": 6.199999988079071
+      }
+    },
+    "hotspots": [
+      [
+        "(idle) :0",
+        88.54099999999998
+      ],
+      [
+        "(program) :0",
+        60.396
+      ],
+      [
+        "drawImage :0",
+        54.036999999999985
+      ],
+      [
+        "putImageData :0",
+        52.562999999999995
+      ],
+      [
+        "analyzeCity regions.js?v=motorways-65:13",
+        46.13300000000001
+      ],
+      [
+        " regions.js?v=motorways-65:35",
+        17.406000000000002
+      ],
+      [
+        "draw garbage-visuals.js?v=motorways-65:10",
+        15.352
+      ],
+      [
+        "groupDepots trade-tools.js?v=background-64:14",
+        14.479
+      ],
+      [
+        "fillRect :0",
+        12.761000000000001
+      ],
+      [
+        "scanCityTiles simulation.js?v=motorways-65:455",
+        11.710000000000003
+      ],
+      [
+        "sync building-effects.js?v=motorways-65:13",
+        11.295000000000002
+      ],
+      [
+        "getBoundingClientRect :0",
+        10.831
+      ],
+      [
+        "window.render_game_to_text app.js?v=motorways-65:239",
+        10.828999999999999
+      ],
+      [
+        "patch building-effects.js?v=motorways-65:10",
+        10.81
+      ],
+      [
+        "classify simulation.js?v=motorways-65:115",
+        10.748
+      ],
+      [
+        "renderCity app.js?v=motorways-65:149",
+        9.819
+      ],
+      [
+        "employment employment.js?v=motorways-65:6",
+        8.908000000000001
+      ],
+      [
+        "updatePower simulation.js?v=motorways-65:142",
+        8.437
+      ],
+      [
+        "save session.js?v=background-64:4",
+        7.746
+      ],
+      [
+        "setItem :0",
+        7.704000000000001
+      ],
+      [
+        "regionExchange regions.js?v=motorways-65:28",
+        7.634
+      ],
+      [
+        " building-effects.js?v=motorways-65:13",
+        7.564
+      ],
+      [
+        "traceRomPower rom-power.js?v=power-work-38:6",
+        7.518000000000001
+      ],
+      [
+        "commuteFields transit-network.js?v=motorways-65:30",
+        7.029
+      ],
+      [
+        "allocateWater water-allocation.js?v=production-63:5",
+        6.043
+      ]
+    ]
+  },
+  "focusPauseRegression": {
+    "base": "http://127.0.0.1:55721",
+    "title": "Sim City Turbo \u00b7 v0.2.65",
+    "pausedActors": {
+      "cars": 64,
+      "aircraft": 1,
+      "train": true
+    },
+    "exactPause": true,
+    "resumed": true,
+    "offDrag": {
+      "camera": {
+        "x": 0,
+        "y": 0
+      },
+      "blueprint": {
+        "valid": true,
+        "cost": 60,
+        "reason": "",
+        "cells": 6,
+        "placements": 6,
+        "skipped": 0,
+        "blocks": 0
+      }
+    },
+    "onDrag": {
+      "camera": {
+        "x": 0,
+        "y": 0
+      },
+      "blueprint": {
+        "valid": true,
+        "cost": 60,
+        "reason": "",
+        "cells": 6,
+        "placements": 6,
+        "skipped": 0,
+        "blocks": 0
+      }
+    },
+    "idleEnabledFocus": {
+      "x": 100,
+      "y": 80
+    },
+    "preferenceSurvivedReload": true,
+    "errors": []
+  }
+}
