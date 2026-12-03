@@ -12,3 +12,5 @@ and counter-phase parameters; no SPC CPU or full DSP implementation.
 The included LGPL text applies to this component, not to the extracted ROM assets.
 
 [Buy me a coffee](https://buymeacoffee.com/dhooksterm)
+
+Donate with crypto — Solana (SOL): `G7UcLGoFL8fMuJk1D2eHBCtX8sLYedLZygg4kmK9Kwuw`
