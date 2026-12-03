@@ -49,3 +49,5 @@ v0.2.37 cached shared photoreal building layers while preserving exact pixel out
 v0.2.36 added original Town and City music and corrected articulation, fades and note releases against the executed SPC driver. [Audio evidence](research/city-music-v0.2.36.md).
 
 Recent releases also added four variants each of parks, gardens and plazas with different footprints and coverage; refreshed custom civic art; health facilities and road-bound ambulances; original numbered maps 000–999; and cached pollution/lighting rendering for heavier cities. Full original-game parity, menu/event music and full DSP audio remain in progress.
+
+[Buy me a coffee](https://buymeacoffee.com/dhooksterm)
