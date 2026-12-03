@@ -10,3 +10,5 @@ Reference: https://github.com/snes9xgit/snes9x/blob/master/apu/bapu/dsp/SPC_DSP.
 Changes: envelope-only native JavaScript renderer; explicit key-off, key-on delay
 and counter-phase parameters; no SPC CPU or full DSP implementation.
 The included LGPL text applies to this component, not to the extracted ROM assets.
+
+[Buy me a coffee](https://buymeacoffee.com/dhooksterm)
